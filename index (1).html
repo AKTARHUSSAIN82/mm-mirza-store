@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M.M.MIRZA | Online Shopping</title>
+<style>
+:root{--gold:#d6aa50;--bg:#090909;--panel:#171717;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #393126;position:sticky;top:0;background:#090909;z-index:2}
+.brand{font-size:24px;font-weight:900;letter-spacing:3px;color:var(--gold)}.tag{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 5%;border-bottom:1px solid #29251f}
+button,a.btn{border:1px solid #8b6a34;background:transparent;color:#fff;padding:10px 14px;border-radius:8px;cursor:pointer;text-decoration:none}
+button.active,.gold{background:var(--gold);color:#111;border-color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:24px 5%}
+.hero{padding:50px 30px;border:1px solid #67502d;border-radius:16px;background:radial-gradient(ellipse at 90% 20%,#55401d,#17130e 65%)}
+.hero small{color:var(--gold);letter-spacing:4px}.hero h1{font-size:clamp(38px,7vw,66px);margin:15px 0}.hero h1 span{color:var(--gold)}.muted{color:var(--muted)}
+h2{margin-top:30px}.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.category,.product{background:var(--panel);border:1px solid #333;border-radius:12px;padding:18px;text-align:center}
+.category{cursor:pointer}.emoji{font-size:48px;padding:18px;background:linear-gradient(145deg,#27231b,#101010);border-radius:8px}
+.product .emoji{font-size:55px}.product h3{font-size:15px}.price{color:var(--gold);font-weight:bold}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+input{background:#1b1b1b;border:1px solid #555;border-radius:8px;padding:12px;color:#fff;width:100%;max-width:420px;margin:8px 0}
+#cartItems{margin-top:18px}.cartrow{padding:12px;border-bottom:1px solid #333;display:flex;justify-content:space-between;gap:10px}
+footer{text-align:center;border-top:1px solid #393126;padding:25px;color:var(--muted);margin-top:40px}
+@media(max-width:600px){header{padding:14px 4%}.brand{font-size:19px}.hero{padding:35px 20px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">M.M.MIRZA</div><div class="tag">PREMIUM ONLINE STORE</div></div><div>🛒 <span id="cartCount">0</span></div></header>
+<nav><button class="active" onclick="show('home',this)">Home</button><button onclick="show('shop',this)">All Products</button><button onclick="show('cart',this)">Cart</button><button onclick="show('contact',this)">Contact</button></nav>
+<main>
+<section id="home">
+<div class="hero"><small>WELCOME TO OUR STORE</small><h1>STYLE THAT<br><span>SPEAKS.</span></h1><p class="muted">Discover your favourite products at M.M.MIRZA.</p><button class="gold" onclick="show('shop')">SHOP NOW →</button></div>
+<h2>Shop by Category</h2><div class="categories">
+<div class="category" onclick="filter('Fashion')"><div class="emoji">👕</div><b>Fashion</b></div>
+<div class="category" onclick="filter('Electronics')"><div class="emoji">🎧</div><b>Electronics</b></div>
+<div class="category" onclick="filter('Accessories')"><div class="emoji">⌚</div><b>Accessories</b></div>
+<div class="category" onclick="filter('Home')"><div class="emoji">🏠</div><b>Home</b></div>
+</div><h2>Featured Products</h2><div class="products" id="featured"></div>
+</section>
+<section id="shop" hidden><h2>All Products</h2><input id="search" placeholder="Search products..." oninput="render()"><p id="filters"></p><div class="products" id="catalog"></div></section>
+<section id="cart" hidden><h2>Your Shopping Cart</h2><div id="cartItems"></div><h3 id="total"></h3><button class="gold" onclick="checkout()">Order on WhatsApp</button></section>
+<section id="contact" hidden><h2>Contact M.M.MIRZA</h2><p class="muted">For product questions and orders, contact our store on WhatsApp.</p><a class="btn gold" href="https://wa.me/919365103454" target="_blank" rel="noopener">Chat on WhatsApp</a></section>
+</main>
+<footer><div class="brand">M.M.MIRZA</div><p>Your Style. Your Choice. Your Store.</p><p>© 2026 M.M.MIRZA</p></footer>
+<script>
+const items=[
+{id:1,name:"Classic T-Shirt",cat:"Fashion",price:499,emoji:"👕"},
+{id:2,name:"Premium Sneakers",cat:"Fashion",price:1499,emoji:"👟"},
+{id:3,name:"Wireless Headphones",cat:"Electronics",price:1299,emoji:"🎧"},
+{id:4,name:"Smart Watch",cat:"Electronics",price:1999,emoji:"⌚"},
+{id:5,name:"Stylish Sunglasses",cat:"Accessories",price:399,emoji:"🕶️"},
+{id:6,name:"Travel Backpack",cat:"Accessories",price:899,emoji:"🎒"},
+{id:7,name:"Table Lamp",cat:"Home",price:699,emoji:"💡"},
+{id:8,name:"Decorative Cushion",cat:"Home",price:299,emoji:"🛋️"}
+];
+let cart={},category="All";
+function card(p){return `<article class="product"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><p class="muted">${p.cat}</p><p class="price">₹${p.price.toLocaleString("en-IN")}</p><button class="gold" onclick="add(${p.id})">Add to Cart</button></article>`}
+function render(){let q=(document.getElementById("search")?.value||"").toLowerCase();document.getElementById("catalog").innerHTML=items.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(q)).map(card).join("")}
+function filters(){document.getElementById("filters").innerHTML=["All","Fashion","Electronics","Accessories","Home"].map(c=>`<button class="${category===c?'active':''}" onclick="filter('${c}')">${c}</button>`).join(" ")}
+function filter(c){category=c;show("shop");filters();render()}
+function add(id){cart[id]=(cart[id]||0)+1;update();alert("Added to cart")}
+function update(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);let rows=Object.entries(cart).filter(([id,q])=>q>0);document.getElementById("cartItems").innerHTML=rows.length?rows.map(([id,q])=>{let p=items.find(x=>x.id==id);return `<div class="cartrow"><span>${p.emoji} ${p.name} × ${q}</span><b>₹${(p.price*q).toLocaleString("en-IN")}</b></div>`}).join(""):"<p class='muted'>Your cart is empty.</p>";let sum=rows.reduce((s,[id,q])=>s+items.find(p=>p.id==id).price*q,0);document.getElementById("total").textContent="Total: ₹"+sum.toLocaleString("en-IN")}
+function checkout(){let rows=Object.entries(cart).filter(([id,q])=>q>0);if(!rows.length){alert("Your cart is empty");return}let text="Hello M.M.MIRZA, I want to order:%0A"+rows.map(([id,q])=>{let p=items.find(x=>x.id==id);return `${p.name} x ${q} - ₹${p.price*q}`}).join("%0A");let total=rows.reduce((s,[id,q])=>s+items.find(p=>p.id==id).price*q,0);text+="%0A%0ATotal: ₹"+total;window.open("https://wa.me/919365103454?text="+text,"_blank")}
+function show(id,btn){document.querySelectorAll("main section").forEach(s=>s.hidden=true);document.getElementById(id).hidden=false;document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");if(id==="cart")update();if(id==="shop"){filters();render()}}
+document.getElementById("featured").innerHTML=items.slice(0,4).map(card).join("");filters();render();update();
+</script>
+</body></html>
