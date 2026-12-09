@@ -53,6 +53,9 @@ const items=[
 {id:6,name:"Travel Backpack",cat:"Accessories",price:899,emoji:"🎒"},
 {id:7,name:"Table Lamp",cat:"Home",price:699,emoji:"💡"},
 {id:8,name:"Decorative Cushion",cat:"Home",price:299,emoji:"🛋️"}
+{id:9,name:"Cotton Shirt",cat:"Fashion",price:599,emoji:"👔"},
+{id:10,name:"Sports Shoes",cat:"Fashion",price:1299,emoji:"👟"},
+{id:11,name:"Bluetooth Speaker",cat:"Electronics",price:999,emoji:"🔊"}
 ];
 let cart={},category="All";
 function card(p){return `<article class="product"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><p class="muted">${p.cat}</p><p class="price">₹${p.price.toLocaleString("en-IN")}</p><button class="gold" onclick="add(${p.id})">Add to Cart</button></article>`}
@@ -66,6 +69,3 @@ function show(id,btn){document.querySelectorAll("main section").forEach(s=>s.hid
 document.getElementById("featured").innerHTML=items.slice(0,4).map(card).join("");filters();render();update();
 </script>
 </body></html>
-{id:9,name:"Cotton Shirt",cat:"Fashion",price:599,emoji:"👔"},
-{id:10,name:"Sports Shoes",cat:"Fashion",price:1299,emoji:"👟"},
-{id:11,name:"Bluetooth Speaker",cat:"Electronics",price:999,emoji:"🔊"}
